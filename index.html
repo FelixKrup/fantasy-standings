@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>League Standings</title>
+ <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.3/chart.umd.min.js"></script>
+
+
+<div class="dashboard">
+ <div class="card">
+ <div class="header-row">
+ <div>
+ <h2 id="chartTitle">Fantasy League Standings Evolution (GW 1–12)</h2>
+ <p id="chartSubtitle">Hover any gameweek for strict rank &amp; PF tiebreaker • Click a team pill to spotlight</p>
+ </div>
+ <div class="controls">
+ <div class="btn-group" id="modeToggle">
+ <button class="active" data-mode="pts">Cumulative Points</button>
+ <button data-mode="rank">League Rank (1st–10th)</button>
+ </div>
+ <button id="resetFocusBtn" class="secondary-btn" style="display:none;">Show All Teams</button>
+ </div>
+ </div>
+
+ <div class="slider-bar">
+ <label for="gwSlider">Timeline Scrub: <strong id="gwLabel">GW 1 – GW 12</strong></label>
+ <input type="range" id="gwSlider" min="1" max="12" value="12" />
+ </div>
+
+ <div class="team-pills" id="teamPills"></div>
+
+ <div class="chart-container">
+ <canvas id="standingsChart"></canvas>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="header-row">
+ <div>
+ <h2 id="formTitle">Last 5 Games Form Guide (GW 8–12)</h2>
+ <p>Sorted by points earned in window (tiebreaker: window PF, then season PF)</p>
+ </div>
+ <div class="btn-group" id="formWindowToggle">
+ <button data-win="3">Last 3</button>
+ <button class="active" data-win="5">Last 5</button>
+ <button data-win="10">Last 10</button>
+ </div>
+ </div>
+
+ <div class="table-wrapper">
+ <table id="formTable">
+ <thead>
+ <tr>
+ <th>Form Rank</th>
+ <th>Team</th>
+ <th id="formColHeader">Last 5 (GW8 → GW12)</th>
+ <th>Streak</th>
+ <th>Form Pts</th>
+ <th>Form PF</th>
+ <th>Season Pts (Rank)</th>
+ </tr>
+ </thead>
+ <tbody></tbody>
+ </table>
+ </div>
+ </div>
+</div>
+ <script src="script.js"></script>
+</body>
+</html>
